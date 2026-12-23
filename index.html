@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e9f1f0">
+    <meta name="description" content="Search a city to see current weather conditions and a five-day forecast.">
+    <title>Weather, wherever you are</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to weather</a>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Weather dashboard home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <path d="M22.8 23.7a6.6 6.6 0 0 0 0-13.2 8.2 8.2 0 0 0-15.5 2.4 5.5 5.5 0 0 0 .4 10.8Z"></path>
+            <path d="M12.1 16.4h.1m3.7 0h.1m3.7 0h.1"></path>
+          </svg>
+        </span>
+        <span>weather<span class="brand-light">/now</span></span>
+      </a>
+      <p class="topbar-note"><span class="live-dot" aria-hidden="true"></span> Live local conditions</p>
+    </header>
+
+    <main id="main-content" class="dashboard">
+      <section class="search-section" aria-labelledby="page-title">
+        <p class="eyebrow">A window to the outside</p>
+        <h1 id="page-title">Weather, <span>wherever you are.</span></h1>
+        <p class="intro-copy">A quick look at the sky, right now and over the next few days.</p>
+
+        <form class="search-form" id="search-form" role="search">
+          <label class="visually-hidden" for="city-search">Search for a city</label>
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.2 4.2"></path>
+            </svg>
+          </span>
+          <input
+            id="city-search"
+            name="city"
+            type="search"
+            autocomplete="off"
+            minlength="2"
+            maxlength="80"
+            placeholder="Search a city, e.g. Chennai"
+            required
+          >
+          <button class="search-button" id="search-button" type="submit">Search</button>
+        </form>
+        <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+        <p class="error-message" id="error-message" role="alert" hidden></p>
+        <div class="location-options" id="location-options" aria-label="Matching locations" hidden></div>
+      </section>
+
+      <section class="weather-section" id="weather-panel" aria-label="Current weather" hidden>
+        <article class="current-card">
+          <div class="current-topline">
+            <div>
+              <p class="eyebrow eyebrow-light">Right now</p>
+              <h2 class="location-name" id="location-name"></h2>
+              <p class="local-time" id="local-time"></p>
+            </div>
+            <span class="current-icon" id="current-icon" aria-hidden="true"></span>
+          </div>
+          <div class="current-condition">
+            <p class="temperature" id="temperature"></p>
+            <div>
+              <p class="condition-name" id="condition-name"></p>
+              <p class="feels-like" id="feels-like"></p>
+            </div>
+          </div>
+          <p class="current-caption" id="current-caption"></p>
+        </article>
+
+        <dl class="metrics-grid" aria-label="Current weather details">
+          <div class="metric-card">
+            <dt><span class="metric-icon" aria-hidden="true">◌</span> Humidity</dt>
+            <dd id="humidity"></dd>
+            <p>Relative humidity</p>
+          </div>
+          <div class="metric-card">
+            <dt><span class="metric-icon" aria-hidden="true">↗</span> Wind</dt>
+            <dd id="wind"></dd>
+            <p id="wind-direction"></p>
+          </div>
+          <div class="metric-card">
+            <dt><span class="metric-icon" aria-hidden="true">◒</span> Precipitation</dt>
+            <dd id="precipitation"></dd>
+            <p>Current amount</p>
+          </div>
+        </dl>
+
+        <section class="forecast-section" aria-labelledby="forecast-title">
+          <div class="forecast-heading">
+            <div>
+              <p class="eyebrow">Plan a little ahead</p>
+              <h2 id="forecast-title">Five-day outlook</h2>
+            </div>
+            <p class="forecast-units">High <span aria-hidden="true">/</span> Low</p>
+          </div>
+          <div class="forecast-grid" id="forecast-grid"></div>
+        </section>
+      </section>
+
+      <section class="weather-placeholder" id="weather-placeholder" aria-label="Weather search prompt">
+        <span class="placeholder-sun" aria-hidden="true">☼</span>
+        <p>Pick a place to see what the sky is doing.</p>
+      </section>
+      <p class="data-credit">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Forecasts are model-based and may differ from local observations.</p>
+    </main>
+    <footer class="page-footer">
+      <p>Made for curious skies.</p>
+      <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">About this weather data <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>
